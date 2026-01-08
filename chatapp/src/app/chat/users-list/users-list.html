@@ -1,0 +1,39 @@
+<div class="users-list">
+  <div
+    class="user-card"
+    *ngFor="let user of users"
+    [class.unread]="user.unreadCount > 0"
+    (click)="openChat(user.id || user.Id)"
+  >
+    <div class="avatar">
+      {{ (user.email || user.name)[0] | uppercase }}
+      <span class="status-dot" [class.online]="user.online"></span>
+    </div>
+
+    <div class="info">
+      <div class="name">
+        {{ user.email || user.name }}
+      </div>
+
+      <div class="last">
+        <span *ngIf="user.typing">typing…</span>
+        <span *ngIf="!user.typing">
+          {{ user.lastMessage || 'No messages yet' }}
+        </span>
+      </div>
+    </div>
+
+    <span *ngIf="user.unreadCount" class="badge">
+      {{ user.unreadCount }}
+    </span>
+
+    <button class="mute-btn" (click)="toggleMute(user, $event)">
+      {{ user.muted ? '🔕' : '🔔' }}
+    </button>
+  </div>
+</div>
+
+<!-- 🔔 Popup -->
+<div *ngIf="showPopup" class="popup">
+  {{ popupText }}
+</div>

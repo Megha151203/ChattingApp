@@ -1,0 +1,62 @@
+# ===============================
+# Angular / Node
+# ===============================
+node_modules/
+dist/
+.angular/
+out-tsc/
+tmp/
+coverage/
+npm-debug.log*
+yarn-error.log*
+
+# ===============================
+# Environment & Secrets
+# ===============================
+.env
+.env.*
+appsettings.Development.json
+secrets.json
+
+# ===============================
+# .NET / Visual Studio
+# ===============================
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# ===============================
+# Build / Publish
+# ===============================
+**/publish/
+**/artifacts/
+
+# ===============================
+# IDEs & Editors
+# ===============================
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+.idea/
+.settings/
+.project
+.classpath
+
+# ===============================
+# OS files
+# ===============================
+.DS_Store
+Thumbs.db
+
+# ===============================
+# Logs & temp
+# ===============================
+*.log
+*.tmp
+
+appsettings.json

@@ -1,0 +1,17 @@
+<div class="app-container">
+  <nav class="navbar" *ngIf="showNavbar">
+    <div class="navbar-left">
+      <span class="app-title">💬 {{ title() }}</span>
+    </div>
+
+    <div class="navbar-right" *ngIf="authService.isLoggedIn()">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="app-content">
+    <div class="glass-wrapper">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

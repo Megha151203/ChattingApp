@@ -1,0 +1,78 @@
+<div class="chat-container">
+  <!-- HEADER -->
+  <div class="chat-header">
+    <button class="back-btn" (click)="goBack()">←</button>
+
+    <div class="chat-user">
+      <div class="avatar">
+        {{ (receiverId || '?')[0] | uppercase }}
+      </div>
+      <div class="user-info">
+        <span class="name">Chat</span>
+        <span class="status">online</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="chat-body">
+    <!-- EMPTY STATE -->
+    <div class="empty-chat" *ngIf="messages.length === 0">
+      <h2>👋 Start a conversation</h2>
+      <p>Send your first message to begin chatting</p>
+    </div>
+
+    <!-- MESSAGES -->
+    <div
+      *ngFor="let message of messages"
+      class="message"
+      [class.me]="message.senderId === currentUserId"
+    >
+      <div class="bubble">
+        {{
+          message.senderId === currentUserId
+            ? message.originalMessage
+            : message.translatedMessage || message.originalMessage
+        }}
+      </div>
+
+      <!-- AI LOADING -->
+      <div
+        class="ai-loading"
+        *ngIf="message.isLoadingSuggestions && message.senderId !== currentUserId"
+      >
+        🤖 Thinking…
+      </div>
+
+      <!-- AI SUGGESTIONS -->
+      <div
+        class="ai-suggestions"
+        *ngIf="message.suggestions?.length && message.senderId !== currentUserId"
+      >
+        <button *ngFor="let s of message.suggestions" (click)="sendQuickReply(s, message.id)">
+          🤖 {{ s }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="chat-input">
+    <select [(ngModel)]="targetLanguage">
+      <option value="">No Translation</option>
+      <option value="hi">Hindi</option>
+      <option value="pa">Punjabi</option>
+      <option value="fr">French</option>
+      <option value="es">Spanish</option>
+    </select>
+
+    <input
+      type="text"
+      [(ngModel)]="messageText"
+      placeholder="Type a message..."
+      (keyup.enter)="sendMessage()"
+    />
+
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>

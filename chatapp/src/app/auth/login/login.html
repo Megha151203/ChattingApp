@@ -1,0 +1,69 @@
+<!-- 🔝 Top Bar with Logout (shown only when logged in) -->
+<div class="top-bar" *ngIf="isLoggedIn">
+  <span class="app-title">💬 ChatApp</span>
+  <!-- <button class="logout-btn" (click)="logout()">Logout</button> -->
+</div>
+
+<!-- 🔐 Login Card -->
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Welcome Back 👋</h2>
+    <p class="subtitle">Login to continue chatting</p>
+
+    <form #f="ngForm" (ngSubmit)="login(f)" novalidate>
+      <!-- EMAIL -->
+      <div class="form-group">
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          #emailModel="ngModel"
+          required
+          email
+          placeholder="Email address"
+        />
+        <small *ngIf="f.submitted && emailModel.errors?.['required']"> Email is required </small>
+        <small *ngIf="f.submitted && emailModel.errors?.['email']"> Enter a valid email </small>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          #passwordModel="ngModel"
+          required
+          minlength="6"
+          placeholder="Password"
+        />
+        <small *ngIf="f.submitted && passwordModel.errors?.['required']">
+          Password is required
+        </small>
+        <small *ngIf="f.submitted && passwordModel.errors?.['minlength']">
+          Minimum 6 characters
+        </small>
+      </div>
+
+      <!-- LOGIN BUTTON -->
+      <button type="submit" class="login-btn" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+    </form>
+
+    <!-- 🔹 REGISTER LINK -->
+    <p class="register-text">
+      Don’t have an account?
+      <a routerLink="/register">Create new account</a>
+    </p>
+  </div>
+</div>
+
+<!-- 🚨 ERROR POPUP MODAL -->
+<div class="popup-backdrop" *ngIf="showPopup">
+  <div class="popup">
+    <h3>Login Failed</h3>
+    <p>{{ popupMessage }}</p>
+    <button (click)="closePopup()">OK</button>
+  </div>
+</div>

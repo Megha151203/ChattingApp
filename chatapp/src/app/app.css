@@ -1,0 +1,80 @@
+/* Main Wrapper with Background Image */
+.app-container {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* 🔥 prevents horizontal white space */
+}
+
+/* Navbar Styling */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  color: white;
+  z-index: 1000;
+  flex-shrink: 0; /* 🔥 prevents navbar from shrinking */
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Logout Button */
+.logout-btn {
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #ff416c;
+  transform: scale(1.05);
+}
+
+/* Content Area */
+.app-content {
+  flex: 1;
+  display: flex;
+  padding: 0; /* 🔥 remove side gaps */
+  width: 100%;
+  height: calc(100vh - 70px); /* adjust if navbar height changes */
+}
+
+/* Glass wrapper (FULL WIDTH FIX) */
+.glass-wrapper {
+  width: 100%;
+  height: 100%;
+
+  max-width: none; /* 🔥 MOST IMPORTANT FIX */
+  margin: 0;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0; /* edge-to-edge chat (recommended) */
+
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  overflow: hidden;
+}

@@ -1,0 +1,58 @@
+<div class="auth-wrapper">
+  <div class="auth-card glass-effect">
+    <div class="brand-logo">
+      <div class="logo-circle">✨</div>
+    </div>
+
+    <h1>Create Account</h1>
+    <p class="subtitle">Join the ChatApp community today</p>
+
+    <form #f="ngForm" (ngSubmit)="register(f)" class="auth-form">
+      <div class="input-group">
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          email
+          placeholder="Email address"
+          class="glass-input"
+          [class.error]="f.submitted && f.controls['email']?.invalid"
+        />
+        <small class="error-msg" *ngIf="f.submitted && f.controls['email']?.invalid">
+          Please enter a valid email
+        </small>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          minlength="6"
+          placeholder="Password"
+          class="glass-input"
+          [class.error]="f.submitted && f.controls['password']?.invalid"
+        />
+        <small class="error-msg" *ngIf="f.submitted && f.controls['password']?.invalid">
+          Password must be at least 6 characters
+        </small>
+      </div>
+
+      <button type="submit" class="primary-btn glow-button">Register</button>
+    </form>
+
+    <p class="switch-text">
+      Already have an account?
+      <a routerLink="/login" class="link-highlight">Login</a>
+    </p>
+  </div>
+
+  <div class="popup-overlay" *ngIf="showPopup">
+    <div class="popup-card glass-effect">
+      <p>{{ popupMessage }}</p>
+      <button class="popup-btn" (click)="closePopup()">Ok</button>
+    </div>
+  </div>
+</div>
